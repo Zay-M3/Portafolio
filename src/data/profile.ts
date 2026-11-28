@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCE: Experience[] = [
   {
     role: 'Desarrollador full stack',
-    company: 'Startup española · remoto',
+    company: 'Holding Mobile Low Cost · remoto',
     period: 'Mar 2026 — hoy',
     summary:
       'CRM para un e-commerce de dropshipping: requisitos y PRD, backend con FastAPI y frontend con Preact sobre una arquitectura modular, aplicando TDD, DDD y KISS.',
