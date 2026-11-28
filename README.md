@@ -1,70 +1,104 @@
-# 🌌 Zay Space Portfolio
+# Oscar Estrada — portafolio
 
-¡Bienvenido a mi Portafolio Espacial! Este proyecto es mi ventana al universo digital, donde presento mis habilidades como desarrollador FullStack Junior y mi pasión por la tecnología. Aquí encontrarás una colección de mis proyectos, una mirada a mi trayectoria y una forma de contactarme.
+Portafolio de desarrollador full stack construido alrededor de un **agujero negro trazado en tiempo real**. Tu cursor también es un agujero negro: curva la luz, atrae las letras y, si lo dejas el tiempo suficiente, se fusiona con el grande.
 
-¡Visia mi portafolio aqui!
-https://portafolio-tau-nine-80.vercel.app/
+**[oscardavid.dev](https://www.oscardavid.dev)**
 
-## ✨ Descripción
+![Hero con el agujero negro y el cursor como mini agujero negro](docs/images/hero.webp)
 
-Este portafolio no es solo una lista de proyectos; es una experiencia interactiva que refleja mi enfoque creativo y técnico. He diseñado cada sección con un tema espacial, utilizando animaciones, efectos visuales y una navegación intuitiva para ofrecer una experiencia única al usuario.
+## Qué tiene
 
-## 🚀 Tecnologías Utilizadas
+- **Un agujero negro de verdad.** Cada píxel traza un rayo de luz que se curva alrededor de un agujero negro de Schwarzschild. Por eso la parte de atrás del disco de acreción se ve por encima y por debajo de la sombra, como en *Interstellar*. Incluye polvo, partículas y *beaming* relativista: el lado que se acerca brilla más.
+- **Tu cursor tiene gravedad.** En el hero es una lente que curva las estrellas y el disco. En toda la página atrae el texto letra a letra y el polvo cae en espiral hacia él.
+- **Fusión de agujeros negros.** Deja el cursor unos 2 segundos sobre el agujero negro.
+- **Cinco idiomas:** español, English, català, 中文 y 日本語.
+- **Minimalista:** dos fuentes, cinco colores, siete tamaños de texto. Las reglas están en **[DESIGN.md](DESIGN.md)**.
 
-Este proyecto ha sido construido con un conjunto de tecnologías modernas y eficientes, demostrando mi capacidad para trabajar con el stack actual de desarrollo web:
+## La fusión
 
-*   **Frontend:**
-    *   **React:** La librería de JavaScript para construir interfaces de usuario dinámicas y reactivas.
-    *   **Vite:** Un entorno de desarrollo rápido y moderno que facilita la creación de aplicaciones web.
-    *   **Tailwind CSS:** Un framework CSS de utilidades que me permite diseñar interfaces de forma rápida y consistente.
-    *   **React Router:** Para la gestión de rutas y la navegación entre las diferentes secciones del portafolio.
-    * **React Hook Form**: Para la gestión de formularios.
-    * **Emailjs**: Para el envio de correos.
-    * **Zustand**: Para la gestion de estados.
-*   **Diseño y Animaciones:**
-    *   **CSS3:** Para el diseño y la maquetación de la interfaz.
-    *   **Animaciones CSS:** Para crear efectos visuales atractivos y mejorar la experiencia del usuario.
-    *   **React Icons:** Una biblioteca de iconos que me permite integrar fácilmente iconos vectoriales en mi proyecto.
-*   **Herramientas de Desarrollo:**
-    *   **Git:** Para el control de versiones y la colaboración en el proyecto.
-    *   **GitHub:** Para el alojamiento del código y la gestión del repositorio.
-    * **Vercel**: Para el despliegue del proyecto.
+Inspirada en cómo se fusionan dos agujeros negros reales, como en el evento que detectó LIGO en 2015:
 
-## 🪐 Características Principales
+1. **Espiral:** tu mini agujero negro orbita al grande cada vez más cerca y más rápido, y se encoge mientras lo consume. El espacio se comprime y estira por las ondas gravitacionales.
+2. **Fusión:** destello, el agujero negro estalla hasta un tamaño mayor y una **onda gravitacional** recorre la página. Todo el portafolio tiembla.
+3. **Después:** el agujero negro, ahora más pesado, atrae tu nombre, el menú y los textos, que tiemblan.
+4. **Rebobinado:** a los 5 segundos todo se rebobina hasta el estado inicial.
 
-*   **Diseño Responsivo:** El portafolio se adapta a diferentes tamaños de pantalla, garantizando una experiencia óptima en dispositivos móviles, tablets y computadoras de escritorio.
-*   **Tema Espacial:** Un diseño único y atractivo con un tema espacial que se refleja en cada sección del portafolio.
-*   **Animaciones y Efectos Visuales:** Uso de animaciones y efectos visuales para mejorar la interactividad y la experiencia del usuario.
-*   **Secciones Claras:**
-    *   **Inicio:** Una presentación personal con una breve descripción y enlaces a mis redes sociales.
-    *   **Proyectos:** Una galería de mis proyectos más destacados, con descripciones, tecnologías utilizadas y enlaces a demos y repositorios.
-    *   **Galaxias:** Una sección interactiva donde se pueden explorar diferentes galaxias y obtener información sobre ellas.
-    *   **Sobre Mí:** Una sección para conocer más sobre mi trayectoria, habilidades y pasiones.
-    *   **Contacto:** Un formulario de contacto para que los visitantes puedan comunicarse conmigo.
-*   **Navegación Intuitiva:** Una barra de navegación clara y accesible que permite moverse fácilmente entre las diferentes secciones del portafolio.
-* **Formulario de contacto**: Un formulario que permite el envio de correos directamente a mi correo.
-* **Loader**: Un loader que se muestra mientras se envia el correo.
+![Espiral, fusión y agujero negro resultante](docs/images/merger.webp)
 
-## 🌠 Proyectos Destacados
+## Proyectos e idiomas
 
-En la sección de "Proyectos", podrás encontrar una variedad de trabajos que demuestran mis habilidades y mi capacidad para resolver problemas. Algunos de los proyectos que podrás explorar son:
+![Lista de proyectos con el cursor atrayendo el texto](docs/images/projects.webp)
 
-*   **FFinance:** Una herramienta gratuita para nuevos usuarios del mercado de valores estadounidense.
-*   **MMaintenance:** Una aplicación web para agilizar los procesos de mantenimiento en una empresa industrial.
-*   **ExploraPulmones 3D:** Una aplicación web interactiva que enseña sobre la anatomía pulmonar y enfermedades respiratorias mediante un modelo 3D.
-*   **Portafolio Espacial:** Este mismo portafolio, donde muestro mis habilidades y proyectos.
+El idioma se elige así: primero `?lang=` en la URL, luego la última elección del visitante, luego el idioma de su navegador y, por defecto, español. Se pueden compartir enlaces directos: [`?lang=en`](https://www.oscardavid.dev/?lang=en), [`?lang=ca`](https://www.oscardavid.dev/?lang=ca), [`?lang=zh`](https://www.oscardavid.dev/?lang=zh) y [`?lang=ja`](https://www.oscardavid.dev/?lang=ja).
 
-## 🤝 Contribuciones
+![El hero en inglés, catalán, chino y japonés](docs/images/languages.webp)
 
-Si encuentras algún error o tienes alguna sugerencia, no dudes en abrir un issue. ¡Toda contribución es bienvenida!
+<p align="center"><img src="docs/images/mobile.webp" alt="Versión móvil: hero y proyectos" width="420"></p>
 
-## 📧 Contacto
+## Stack
 
-Si tienes alguna pregunta o quieres contactarme, puedes hacerlo a través de:
+- **React 19** + **TypeScript** + **Vite 6**
+- **Tailwind CSS 4**, con los tokens de diseño en `@theme`
+- **WebGL** (GLSL a mano, sin librerías) para el agujero negro y **Canvas 2D** para el polvo
+- **React Router 7**
+- Desplegado en **Vercel**
 
-*   **Email:** oscardavidestradabetancourth@gmail.com
-*   **LinkedIn:** https://www.linkedin.com/in/oscar-david-estrada-betancourt-491732331/
-*   **GitHub:** https://github.com/Zay-M3
+## Estructura
 
-¡Gracias por visitar mi Portafolio Espacial! Espero que disfrutes explorando el universo de mis proyectos. 🚀
+```
+src/
+├── components/
+│   ├── space/        # BlackHole + shader, DustField, GravityText, merger.ts (la fusión)
+│   ├── sections/     # Hero, Projects, Experience, About, Contact
+│   └── ui/           # Eyebrow, ProjectRow, LanguageSwitcher
+├── data/profile.ts   # Proyectos, experiencia, stack y enlaces (lo que no se traduce)
+├── hooks/            # usePointer, useGravityField, useMerger, useReducedMotion
+├── i18n/             # es (fuente), en, ca, zh, ja + LanguageProvider
+├── layout/           # AppLayout, Header, Footer
+└── index.css         # Tokens de diseño (@theme)
+```
 
+## Desarrollo
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+Para revisar los tipos (el proyecto no incluye TypeScript como dependencia):
+
+```bash
+npx -p typescript tsc --noEmit
+```
+
+### Añadir un proyecto
+
+1. Añade su imagen (WebP, ~960 px de ancho) en `src/assets/projects/`.
+2. Añade el proyecto en `PROJECTS`, dentro de `src/data/profile.ts`, con un `id` nuevo.
+3. Añade su descripción con ese mismo `id` en `projects.items` de **cada** archivo de `src/i18n/`. TypeScript avisa si falta alguno.
+
+### Añadir un idioma
+
+1. Crea `src/i18n/<código>.ts` exportando un `Dictionary`. Copia `es.ts` como punto de partida.
+2. Regístralo en `CATALOGUES` y `LOCALE_CHOICES`, en `src/i18n/locales.ts`.
+
+## Despliegue
+
+Vercel despliega automáticamente: cada pull request genera una vista previa y cada merge a `main` publica en producción.
+
+## Contacto
+
+- **Email:** oscardavidestradabetancourth@gmail.com
+- **LinkedIn:** [oscar-david-e-491732331](https://www.linkedin.com/in/oscar-david-e-491732331/)
+- **GitHub:** [Zay-M3](https://github.com/Zay-M3)
+
+## Licencia
+
+[MIT](LICENSE)
