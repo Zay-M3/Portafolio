@@ -11,8 +11,12 @@
  *   T   time in seconds
  *   M   camera parallax, each axis in -0.5..0.5
  *   C   cursor position in device pixels (GL origin: bottom-left)
- *   CA  cursor black hole strength, 0 (off) to 1
+ *   CA  cursor black hole strength, 0 (off) to ~1.7 (grows during a merger)
  *   P   palette: 0 warm, 1 monochrome
+ *   S   apparent size, 1 before a merger, larger after it (see merger.ts)
+ *   F   merger flash, 0..1
+ *   HS  gravitational-wave strain: amplitude, phase
+ *   WV  gravitational-wave ripple: radius, amplitude, width (shader units)
  */
 export const VERTEX_SHADER = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 
@@ -24,6 +28,10 @@ uniform vec2 M;
 uniform vec2 C;
 uniform float CA;
 uniform float P;
+uniform float S;
+uniform float F;
+uniform vec2 HS;
+uniform vec3 WV;
 
 const float DISK_INNER = 2.4;
 const float DISK_OUTER = 10.0;
@@ -78,7 +86,7 @@ vec4 disk(vec3 p,vec3 rd){
   // Relativistic beaming: the side moving towards the camera is brighter.
   vec3 v=normalize(vec3(-p.z,0.,p.x));
   float beam=pow(clamp(1.+.6*dot(v,-rd),.25,1.7),3.);
-  float intensity=(dens*1.3+sparkA*2.6+sparkB*1.4)*edge*beam*(.35+1.6*t*t);
+  float intensity=(dens*1.3+sparkA*2.6+sparkB*1.4)*edge*beam*(.35+1.6*t*t)*(1.+7.*F);
   return vec4(temperature(t)*intensity,clamp(edge*(dens*.75+.1),0.,.97));
 }
 
@@ -94,6 +102,22 @@ void main(){
   // Portrait screens: zoom out so the whole disk fits the width.
   uv*=max(1.,.9*R.y/R.x);
   uv.y-=.06;
+
+  // Gravitational waves from the merger: an expanding ripple...
+  float rw=length(uv);
+  float waveFront=0.;
+  if(WV.y>0.){
+    float d=(rw-WV.x)/WV.z;
+    uv+=uv/max(rw,1e-3)*WV.y*exp(-d*d)*sin(d*3.1416);
+    waveFront=WV.y*exp(-d*d*4.);
+  }
+  // ...and the plus/cross strain that squeezes space one way and stretches it the other.
+  if(HS.x>0.){
+    float hc=HS.x*cos(HS.y),hx=HS.x*sin(HS.y);
+    uv=vec2(uv.x*(1.+hc)+uv.y*hx,uv.y*(1.-hc)+uv.x*hx);
+  }
+  // The merged black hole is heavier, so everything around it looks bigger.
+  uv/=S;
 
   float yaw=M.x*.5;
   float pitch=.075+M.y*.12;
@@ -127,6 +151,10 @@ void main(){
     col+=transmit*stars(normalize(v));
     col+=vec3(1.,.6,.3)*.05*exp(-(rmin-1.5)*2.2);
   }
+  // Merger flare from the gas caught between the two black holes.
+  col+=vec3(1.,.82,.6)*F*2.*exp(-length(uv)*3.5);
+  // A faint bright front marks where the gravitational wave is.
+  col+=vec3(1.,.78,.55)*waveFront*7.;
   col=1.-exp(-col*1.15);
 
   if(CA>.001){

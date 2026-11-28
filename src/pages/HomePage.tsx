@@ -6,11 +6,11 @@ import { Contact } from '@components/sections/Contact'
 import { useSpace } from '@layout/spaceContext'
 
 const HomePage = () => {
-  const { pointer, reducedMotion, heroRef } = useSpace()
+  const { pointer, reducedMotion, heroRef, merger } = useSpace()
 
   return (
     <>
-      <Hero ref={heroRef} pointer={pointer} reducedMotion={reducedMotion} />
+      <Hero ref={heroRef} pointer={pointer} merger={merger} reducedMotion={reducedMotion} />
       <Projects />
       <Experience />
       <About />

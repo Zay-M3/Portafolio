@@ -1,9 +1,11 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import type { PointerState } from '@hooks/usePointer'
 import { FRAGMENT_SHADER, VERTEX_SHADER } from './blackHoleShader'
+import type { MergerController } from './merger'
 
 interface BlackHoleProps {
   pointer: RefObject<PointerState>
+  merger: MergerController
   reducedMotion: boolean
   monochrome?: boolean
   /** Accessible description of the scene, in the current language. */
@@ -15,7 +17,10 @@ interface BlackHoleProps {
 const STILL_TIME = 8
 const NARROW_SCREEN = 720
 const CURSOR_EASE = 0.12
+const CURSOR_FOLLOW = 0.5
 const PARALLAX_EASE = 0.04
+/** While arming a merger the cursor's black hole swells a little, as a hint. */
+const DWELL_SWELL = 0.4
 
 function compile(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type)
@@ -41,7 +46,7 @@ function createProgram(gl: WebGLRenderingContext) {
 }
 
 /** Hero background: a ray-traced black hole that also turns the cursor into a small one. */
-export function BlackHole({ pointer, reducedMotion, monochrome = false, label, className }: BlackHoleProps) {
+export function BlackHole({ pointer, merger, reducedMotion, monochrome = false, label, className }: BlackHoleProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -59,12 +64,49 @@ export function BlackHole({ pointer, reducedMotion, monochrome = false, label, c
     gl.enableVertexAttribArray(position)
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
     const u = (name: string) => gl.getUniformLocation(program, name)
-    const uniforms = { R: u('R'), T: u('T'), M: u('M'), C: u('C'), CA: u('CA'), P: u('P') }
+    const uniforms = {
+      R: u('R'),
+      T: u('T'),
+      M: u('M'),
+      C: u('C'),
+      CA: u('CA'),
+      P: u('P'),
+      S: u('S'),
+      F: u('F'),
+      HS: u('HS'),
+      WV: u('WV'),
+    }
 
     const cursor = { x: 0, y: 0, strength: 0, parallaxX: 0, parallaxY: 0 }
     const start = performance.now()
     let frame = 0
     let visible = true
+
+    /** Where the cursor's black hole is and how strong, in CSS px inside the canvas. */
+    const placeCompanion = (rect: DOMRect) => {
+      const f = merger.frame
+      if (merger.busy) {
+        const c = f.companion
+        if (c) {
+          cursor.x = merger.center.x + c.x - rect.left
+          cursor.y = merger.center.y + c.y - rect.top
+        }
+        cursor.strength = f.companionStrength
+        return
+      }
+      const p = pointer.current
+      const localX = p.x - rect.left
+      const localY = p.y - rect.top
+      const inside = p.active && localX >= 0 && localX <= rect.width && localY >= 0 && localY <= rect.height
+      if (inside) {
+        // Snap when it reappears; follow closely otherwise (smooths the hand-back after a merger).
+        const follow = cursor.strength < 0.05 ? 1 : CURSOR_FOLLOW
+        cursor.x += (localX - cursor.x) * follow
+        cursor.y += (localY - cursor.y) * follow
+      }
+      const target = inside ? 1 + DWELL_SWELL * merger.dwellProgress : 0
+      cursor.strength += (target - cursor.strength) * CURSOR_EASE
+    }
 
     const draw = (now: number) => {
       const rect = canvas.getBoundingClientRect()
@@ -76,20 +118,18 @@ export function BlackHole({ pointer, reducedMotion, monochrome = false, label, c
         canvas.height = height
       }
 
+      placeCompanion(rect)
       const p = pointer.current
       const localX = p.x - rect.left
       const localY = p.y - rect.top
       const inside = p.active && localX >= 0 && localX <= rect.width && localY >= 0 && localY <= rect.height
-      if (inside) {
-        cursor.x = localX
-        cursor.y = localY
-      }
-      cursor.strength += ((inside ? 1 : 0) - cursor.strength) * CURSOR_EASE
       const targetX = inside ? localX / rect.width - 0.5 : 0
       const targetY = inside ? 0.5 - localY / rect.height : 0
       cursor.parallaxX += (targetX - cursor.parallaxX) * PARALLAX_EASE
       cursor.parallaxY += (targetY - cursor.parallaxY) * PARALLAX_EASE
 
+      const f = merger.frame
+      const unit = merger.unit || rect.height
       gl.viewport(0, 0, width, height)
       gl.uniform2f(uniforms.R, width, height)
       gl.uniform1f(uniforms.T, reducedMotion ? STILL_TIME : (now - start) / 1000)
@@ -97,6 +137,10 @@ export function BlackHole({ pointer, reducedMotion, monochrome = false, label, c
       gl.uniform2f(uniforms.C, cursor.x * scale, (rect.height - cursor.y) * scale)
       gl.uniform1f(uniforms.CA, reducedMotion ? 0 : cursor.strength)
       gl.uniform1f(uniforms.P, monochrome ? 1 : 0)
+      gl.uniform1f(uniforms.S, f.scale)
+      gl.uniform1f(uniforms.F, f.flash)
+      gl.uniform2f(uniforms.HS, f.strain, f.strainPhase)
+      gl.uniform3f(uniforms.WV, f.waveRadius / unit, f.waveAmp / unit, f.waveWidth / unit)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
@@ -130,14 +174,7 @@ export function BlackHole({ pointer, reducedMotion, monochrome = false, label, c
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
     }
-  }, [pointer, reducedMotion, monochrome])
+  }, [pointer, merger, reducedMotion, monochrome])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      role="img"
-      aria-label={label}
-      className={className}
-    />
-  )
+  return <canvas ref={canvasRef} role="img" aria-label={label} className={className} />
 }
