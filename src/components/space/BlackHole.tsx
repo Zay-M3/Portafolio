@@ -6,6 +6,8 @@ interface BlackHoleProps {
   pointer: RefObject<PointerState>
   reducedMotion: boolean
   monochrome?: boolean
+  /** Accessible description of the scene, in the current language. */
+  label: string
   className?: string
 }
 
@@ -39,7 +41,7 @@ function createProgram(gl: WebGLRenderingContext) {
 }
 
 /** Hero background: a ray-traced black hole that also turns the cursor into a small one. */
-export function BlackHole({ pointer, reducedMotion, monochrome = false, className }: BlackHoleProps) {
+export function BlackHole({ pointer, reducedMotion, monochrome = false, label, className }: BlackHoleProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -134,7 +136,7 @@ export function BlackHole({ pointer, reducedMotion, monochrome = false, classNam
     <canvas
       ref={canvasRef}
       role="img"
-      aria-label="Agujero negro con disco de acreción que se curva por la gravedad"
+      aria-label={label}
       className={className}
     />
   )

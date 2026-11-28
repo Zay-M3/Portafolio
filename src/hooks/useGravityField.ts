@@ -102,15 +102,29 @@ export function useGravityField(
       frame = requestAnimationFrame(tick)
     }
 
+    // Text is re-rendered when the language changes: re-measure once per frame at most.
+    let measureQueued = false
+    const queueMeasure = () => {
+      if (measureQueued) return
+      measureQueued = true
+      requestAnimationFrame(() => {
+        measureQueued = false
+        measure()
+      })
+    }
+
     measure()
-    const observer = new ResizeObserver(measure)
+    const observer = new ResizeObserver(queueMeasure)
     observer.observe(container)
+    const mutations = new MutationObserver(queueMeasure)
+    mutations.observe(container, { childList: true, subtree: true, characterData: true })
     document.fonts?.ready.then(measure)
     frame = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      mutations.disconnect()
       for (const piece of pieces) piece.el.style.transform = ''
     }
   }, [root, pointer, enabled])
