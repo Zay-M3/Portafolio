@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCE: Experience[] = [
   {
     role: 'Desarrollador full stack',
-    company: 'Startup española · remoto',
+    company: 'RG Holding Forniture EU · remoto',
     period: 'Mar 2026 — hoy',
     summary:
       'CRM para un e-commerce de dropshipping: requisitos y PRD, backend con FastAPI y frontend con Preact sobre una arquitectura modular, aplicando TDD, DDD y KISS.',
@@ -97,5 +97,5 @@ export const STACK: StackGroup[] = [
 
 export const SOCIALS: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/Zay-M3' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/oscar-david-estrada-betancourt-491732331/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/oscar-david-e-491732331/' },
 ]
