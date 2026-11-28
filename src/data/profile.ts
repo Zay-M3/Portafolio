@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     image: imgNaturalSQL,
     summary: 'RAG que convierte tu esquema SQL en contexto para que un LLM escriba SQL preciso.',
     stack: ['Python', 'Chroma', 'Gemini'],
-    href: 'https://naturalsql.online',
+    href: 'https://github.com/Zay-M3/NaturalSQL',
   },
   {
     title: 'NoLimitAI',
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     image: imgEstructuras,
     summary: 'Sitio web para una empresa de soldadura industrial. Cliente real.',
     stack: ['React', 'TypeScript', 'Tailwind'],
-    href: 'https://www.estructurassoldadas.es',
+    href: 'https://github.com/Zay-M3/estructuras-soldadas',
   },
   {
     title: 'ExploraPulmones 3D',
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCE: Experience[] = [
   {
     role: 'Desarrollador full stack',
-    company: 'Holding Mobile Low Cost · remoto',
+    company: 'Startup española · remoto',
     period: 'Mar 2026 — hoy',
     summary:
       'CRM para un e-commerce de dropshipping: requisitos y PRD, backend con FastAPI y frontend con Preact sobre una arquitectura modular, aplicando TDD, DDD y KISS.',
