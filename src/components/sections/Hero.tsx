@@ -3,21 +3,24 @@ import { BlackHole } from '@components/space/BlackHole'
 import { GravityText } from '@components/space/GravityText'
 import { Eyebrow } from '@components/ui/Eyebrow'
 import type { PointerState } from '@hooks/usePointer'
+import type { MergerController } from '@components/space/merger'
 import { useI18n } from '@/i18n/LanguageProvider'
 
 interface HeroProps {
   pointer: RefObject<PointerState>
+  merger: MergerController
   reducedMotion: boolean
   ref: RefObject<HTMLElement | null>
 }
 
-export function Hero({ pointer, reducedMotion, ref }: HeroProps) {
+export function Hero({ pointer, merger, reducedMotion, ref }: HeroProps) {
   const { t } = useI18n()
 
   return (
     <section id="inicio" ref={ref} className="relative z-10 h-[max(640px,100svh)] bg-ink">
       <BlackHole
         pointer={pointer}
+        merger={merger}
         reducedMotion={reducedMotion}
         label={t.hero.canvas}
         className="absolute inset-0 block h-full w-full"

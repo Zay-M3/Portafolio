@@ -1,8 +1,10 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import type { PointerState } from '@hooks/usePointer'
+import type { MergerController } from './merger'
 
 interface DustFieldProps {
   pointer: RefObject<PointerState>
+  merger: MergerController
   reducedMotion: boolean
   /** While the cursor is over this element the field leaves it alone (the hero draws its own black hole). */
   exclude: RefObject<HTMLElement | null>
@@ -24,6 +26,10 @@ const PULL = 420
 const SWIRL = 0.9
 const DAMPING = 0.97
 const TINT = '240,200,160'
+/** Velocity a grain gets per px of gravitational-wave amplitude. */
+const WAVE_KICK = 0.08
+/** Acceleration towards the merged black hole per unit of its pull. */
+const WELL_FALL = 0.025
 
 function spawn(width: number, height: number): Grain {
   return {
@@ -40,7 +46,7 @@ function spawn(width: number, height: number): Grain {
  * Fixed layer of dust behind the page. The cursor acts as a small black hole:
  * nearby grains spiral in and are swallowed, then reappear somewhere else.
  */
-export function DustField({ pointer, reducedMotion, exclude, count = 260 }: DustFieldProps) {
+export function DustField({ pointer, merger, reducedMotion, exclude, count = 260 }: DustFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -75,9 +81,32 @@ export function DustField({ pointer, reducedMotion, exclude, count = 260 }: Dust
       ctx.clearRect(0, 0, width, height)
       const p = pointer.current
       const pulling = !reducedMotion && cursorOutsideExcluded()
+      const wave = merger.frame
+      const waveOn = wave.waveAmp > 0.05
 
       for (const g of grains) {
         let glow = 0
+        if (waveOn) {
+          // The merger's gravitational wave pushes dust outwards (inwards while rewinding).
+          const ox = g.x - merger.center.x
+          const oy = g.y - merger.center.y
+          const dist = Math.hypot(ox, oy) || 1
+          const k = (dist - wave.waveRadius) / wave.waveWidth
+          if (k > -2 && k < 2) {
+            const kick = wave.direction * wave.waveAmp * WAVE_KICK * Math.exp(-k * k)
+            g.vx += (ox / dist) * kick
+            g.vy += (oy / dist) * kick
+            glow = Math.max(glow, Math.exp(-k * k) * 0.8)
+          }
+        }
+        if (wave.pull > 0.01) {
+          // While the merged black hole is heavier, dust drifts towards it.
+          const ox = merger.center.x - g.x
+          const oy = merger.center.y - g.y
+          const dist = Math.hypot(ox, oy) || 1
+          g.vx += (ox / dist) * wave.pull * WELL_FALL
+          g.vy += (oy / dist) * wave.pull * WELL_FALL
+        }
         if (pulling) {
           const dx = p.x - g.x
           const dy = p.y - g.y
@@ -152,7 +181,7 @@ export function DustField({ pointer, reducedMotion, exclude, count = 260 }: Dust
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', resume)
     }
-  }, [pointer, reducedMotion, exclude, count])
+  }, [pointer, merger, reducedMotion, exclude, count])
 
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 h-full w-full" />
 }
