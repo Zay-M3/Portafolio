@@ -7,7 +7,7 @@ const LINK = 'text-fg no-underline transition-colors duration-200 ease-out hover
 export function Contact() {
   return (
     <section id="contacto" className="relative z-10 mx-auto max-w-[1200px] px-5 pt-20 pb-24 md:px-12 md:pt-32">
-      <Eyebrow className="mb-8">03 — Contacto</Eyebrow>
+      <Eyebrow className="mb-8">04 — Contacto</Eyebrow>
       <h2 className="m-0 text-display font-light"><GravityText text="Hablemos." split="char" /></h2>
       <a href={`mailto:${EMAIL}`} className={`${LINK} mt-8 inline-block border-b border-line pb-1 text-item break-all`}>
         <GravityText text={EMAIL} />

@@ -5,6 +5,7 @@ const LINK = 'text-fg no-underline transition-colors duration-200 ease-out hover
 
 const NAV = [
   { label: 'Proyectos', href: '/#proyectos' },
+  { label: 'Experiencia', href: '/#experiencia' },
   { label: 'Sobre mí', href: '/#sobre-mi' },
   { label: 'Contacto', href: '/#contacto' },
 ]
