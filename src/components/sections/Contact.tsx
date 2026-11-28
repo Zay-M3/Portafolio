@@ -1,14 +1,19 @@
 import { GravityText } from '@components/space/GravityText'
 import { Eyebrow } from '@components/ui/Eyebrow'
 import { CV_FILENAME, CV_PATH, EMAIL, SOCIALS } from '@/data/profile'
+import { useI18n } from '@/i18n/LanguageProvider'
 
 const LINK = 'text-fg no-underline transition-colors duration-200 ease-out hover:text-accent'
 
 export function Contact() {
+  const { t } = useI18n()
+
   return (
     <section id="contacto" className="relative z-10 mx-auto max-w-[1200px] px-5 pt-20 pb-24 md:px-12 md:pt-32">
-      <Eyebrow className="mb-8">04 — Contacto</Eyebrow>
-      <h2 className="m-0 text-display font-light"><GravityText text="Hablemos." split="char" /></h2>
+      <Eyebrow className="mb-8">{t.contact.eyebrow}</Eyebrow>
+      <h2 className="m-0 text-display font-light">
+        <GravityText text={t.contact.title} split="char" />
+      </h2>
       <a href={`mailto:${EMAIL}`} className={`${LINK} mt-8 inline-block border-b border-line pb-1 text-item break-all`}>
         <GravityText text={EMAIL} />
       </a>
@@ -19,7 +24,7 @@ export function Contact() {
           </a>
         ))}
         <a href={CV_PATH} download={CV_FILENAME} className={LINK}>
-          <GravityText text="Descargar CV ↓" />
+          <GravityText text={t.contact.downloadCv} />
         </a>
       </div>
     </section>

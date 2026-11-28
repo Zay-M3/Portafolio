@@ -4,11 +4,13 @@ import type { Project } from '@/types'
 interface ProjectRowProps {
   project: Project
   index: number
+  summary: string
+  privateLabel: string
 }
 
 /** One line of the project list. Private work (no href) renders as plain text, not a link. */
-export function ProjectRow({ project, index }: ProjectRowProps) {
-  const { title, summary, stack, image, href } = project
+export function ProjectRow({ project, index, summary, privateLabel }: ProjectRowProps) {
+  const { title, stack, image, href } = project
   const number = String(index + 1).padStart(2, '0')
   const rowClass = 'group flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-line py-8'
 
@@ -43,7 +45,7 @@ export function ProjectRow({ project, index }: ProjectRowProps) {
           →
         </span>
       ) : (
-        <span className="font-mono text-label uppercase text-muted">Privado</span>
+        <span className="font-mono text-label uppercase text-muted">{privateLabel}</span>
       )}
     </>
   )

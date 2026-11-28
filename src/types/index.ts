@@ -1,6 +1,12 @@
+import type { Dictionary } from '@/i18n/es'
+
+export type ProjectId = keyof Dictionary['projects']['items']
+export type ExperienceId = keyof Dictionary['experience']['items']
+export type StackGroupId = keyof Dictionary['about']['stack']
+
 export interface Project {
+  id: ProjectId
   title: string
-  summary: string
   stack: string[]
   /** Screenshot or cover, imported from src/assets/projects. */
   image: string
@@ -8,20 +14,19 @@ export interface Project {
   href?: string
 }
 
+export interface Experience {
+  id: ExperienceId
+  company: string
+  remote?: boolean
+  stack: string[]
+}
+
 export interface StackGroup {
-  label: string
+  id: StackGroupId
   items: string[]
 }
 
 export interface SocialLink {
   label: string
   href: string
-}
-
-export interface Experience {
-  role: string
-  company: string
-  period: string
-  summary: string
-  stack: string[]
 }
