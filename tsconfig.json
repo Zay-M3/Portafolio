@@ -30,9 +30,7 @@
       "@hooks/*": ["./src/hooks/*"],
       "@layout/*": ["./src/layout/*"],
       "@assets/*": ["./src/assets/*"],
-      "@utils/*": ["./src/utils/*"],
       "@types/*": ["./src/types/*"],
-      "@storage/*": ["./src/storage/*"],
       "@router/*": ["./src/router/*"]
     }
   },
